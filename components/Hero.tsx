@@ -55,9 +55,22 @@ export default function Hero() {
         transition={{ delay: 0.9, duration: 0.6 }}
         className="max-w-lg mt-7 text-muted text-[17px] leading-relaxed"
       >
-        Lidel Kim B. Daddie — 5+ years shipping AI-powered SaaS, automation
-        platforms, and mobile apps. Same discipline I bring to a 4,000m ridge
-        line, I bring to production code.
+        Lidel Kim B. Daddie — 10+ years shipping software, now focused on
+        AI-powered SaaS, automation platforms, and mobile apps. Same discipline
+        I bring to a 4,000m ridge line, I bring to production code.
+      </motion.p>
+
+      <motion.p
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.98, duration: 0.6 }}
+        className="mt-5 inline-flex items-center gap-2.5 self-start rounded-full border border-line px-3.5 py-1.5 font-mono text-[11.5px] text-glacier"
+      >
+        <span className="relative flex h-2 w-2" aria-hidden>
+          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-ember/60" />
+          <span className="relative inline-flex h-2 w-2 rounded-full bg-ember" />
+        </span>
+        Currently training in AI engineering
       </motion.p>
 
       <motion.div

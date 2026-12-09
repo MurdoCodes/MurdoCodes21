@@ -1,14 +1,17 @@
 import Reveal from "./Reveal";
+import { getProjects } from "@/lib/projects";
 
 const stack = ["Next.js", "TypeScript", "Node.js", "Payload CMS", "PostgreSQL", "AWS"];
 
-const stats = [
-  { value: "5+", label: "YEARS SHIPPING" },
-  { value: "12+", label: "PRODUCTION APPS" },
-  { value: "4", label: "FEATURED CASE STUDIES" },
-];
+export default async function About() {
+  // Counted from the projects shown in the work section, so it stays in step.
+  const caseStudies = (await getProjects()).length;
+  const stats = [
+    { value: "10+", label: "YEARS SHIPPING" },
+    { value: "12+", label: "PRODUCTION APPS" },
+    { value: String(caseStudies), label: "FEATURED CASE STUDIES" },
+  ];
 
-export default function About() {
   return (
     <section id="about" className="relative z-5 px-6 md:px-16 py-24 grid md:grid-cols-2 gap-14 items-start">
       <Reveal>
@@ -26,10 +29,11 @@ export default function About() {
 
       <Reveal delay={150}>
         <p className="text-muted text-[15.5px] leading-relaxed max-w-md">
-          Five years building AI-first applications, scalable SaaS platforms,
-          and automation tools — from real-time trading systems to
-          credit-repair platforms onboarding their first users. I work best
-          alone on hard problems, then bring back something that just works.
+          Over ten years shipping software — today that means AI-first
+          applications, scalable SaaS platforms, and automation tools, from
+          real-time trading systems to credit-repair platforms onboarding their
+          first users. Currently training in AI engineering. I work best alone
+          on hard problems, then bring back something that just works.
         </p>
         <div className="flex gap-11 mt-10">
           {stats.map((s) => (

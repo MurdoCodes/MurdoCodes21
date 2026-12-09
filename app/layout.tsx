@@ -23,11 +23,11 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Lidel Kim B Daddie | MurdoCodes Portfolio",
   description:
-    "MurdoCodes Portfolio: 5+ yrs AI-first Full Stack Dev. Building scalable SaaS, React Native apps & Puppeteer automation with TypeScript & Node.js.",
+    "MurdoCodes Portfolio: Full Stack Developer with 10+ years of experience, now AI-first and training in AI engineering. Building scalable SaaS, React Native apps & automation with TypeScript & Node.js.",
   openGraph: {
     title: "Lidel Kim B Daddie | MurdoCodes Portfolio",
     description:
-      "AI-first Full Stack Developer specializing in SaaS, automation & AI-powered apps.",
+      "AI-first Full Stack Developer with 10+ years of experience in SaaS, automation & AI-powered apps.",
     type: "profile",
     url: "https://murdocodes.com",
   },
