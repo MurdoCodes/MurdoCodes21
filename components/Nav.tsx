@@ -11,6 +11,7 @@ export default function Nav() {
         <a href="#work" className="hover:text-text transition-colors">Work</a>
         <a href="#about" className="hover:text-text transition-colors">About</a>
         <a href="#skills" className="hover:text-text transition-colors">Skills</a>
+        <a href="#certificates" className="hover:text-text transition-colors">Certificates</a>
         <a href="#contact" className="hover:text-text transition-colors">Contact</a>
       </div>
       <MagneticButton href="#contact" variant="outline">

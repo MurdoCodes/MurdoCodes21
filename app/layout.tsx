@@ -20,16 +20,30 @@ const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
 });
 
+// Absolute base for link previews. Set NEXT_PUBLIC_SITE_URL once you have a
+// custom domain; on Vercel it otherwise uses the project's production URL.
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000");
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: "Lidel Kim B Daddie | MurdoCodes Portfolio",
   description:
-    "MurdoCodes Portfolio: 5+ yrs AI-first Full Stack Dev. Building scalable SaaS, React Native apps & Puppeteer automation with TypeScript & Node.js.",
+    "MurdoCodes Portfolio: Full Stack Developer with 10+ years of experience, now AI-first and training in AI engineering. Building scalable SaaS, React Native apps & automation with TypeScript & Node.js.",
   openGraph: {
     title: "Lidel Kim B Daddie | MurdoCodes Portfolio",
     description:
-      "AI-first Full Stack Developer specializing in SaaS, automation & AI-powered apps.",
+      "AI-first Full Stack Developer with 10+ years of experience in SaaS, automation & AI-powered apps.",
     type: "profile",
-    url: "https://murdocodes.com",
+    url: "/",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Lidel Kim B Daddie | MurdoCodes Portfolio",
+    description: "AI-first Full Stack Developer with 10+ years of experience in SaaS, automation & AI-powered apps.",
   },
 };
 

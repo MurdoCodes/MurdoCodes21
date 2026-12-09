@@ -6,14 +6,18 @@ import Contours from "@/components/Contours";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
-import { getProjectBySlug, getProjects } from "@/data/projects";
+import { getProjectBySlug, getProjects } from "@/lib/projects";
+import { paragraphs } from "@/lib/text";
 
-export function generateStaticParams() {
-  return getProjects().map((p) => ({ slug: p.slug }));
+export const revalidate = 60;
+
+export async function generateStaticParams() {
+  const projects = await getProjects();
+  return projects.map((p) => ({ slug: p.slug }));
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const project = getProjectBySlug(params.slug);
+export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
+  const project = await getProjectBySlug(params.slug);
   if (!project) return {};
   return {
     title: `${project.name} | MurdoCodes`,
@@ -21,8 +25,8 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   };
 }
 
-export default function ProjectPage({ params }: { params: { slug: string } }) {
-  const project = getProjectBySlug(params.slug);
+export default async function ProjectPage({ params }: { params: { slug: string } }) {
+  const project = await getProjectBySlug(params.slug);
   if (!project) notFound();
 
   return (
@@ -49,6 +53,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
               fill
               priority
               className="object-cover"
+              style={{ objectPosition: project.imagePosition || "50% 50%" }}
               sizes="(max-width: 768px) 100vw, 768px"
             />
           </div>
@@ -73,18 +78,47 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
           </div>
         </Reveal>
 
-        <div className="grid md:grid-cols-3 gap-8 mt-20">
+        <div className="grid md:grid-cols-2 gap-10 mt-16">
+          {project.highlights.length > 0 && (
+            <Reveal>
+              <h2 className="section-tag mb-4">HIGHLIGHTS</h2>
+              <ul className="space-y-2.5 text-[15px] leading-relaxed text-muted list-disc pl-4">
+                {project.highlights.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </Reveal>
+          )}
+          {project.features.length > 0 && (
+            <Reveal delay={100}>
+              <h2 className="section-tag mb-4">WHAT IT DOES</h2>
+              <ul className="space-y-2.5 text-[15px] leading-relaxed text-muted list-disc pl-4">
+                {project.features.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </Reveal>
+          )}
+        </div>
+
+        <div className="space-y-12 mt-16">
           <Reveal>
             <h2 className="section-tag mb-3">THE PROBLEM</h2>
-            <p className="text-[15px] leading-relaxed text-muted">{project.problem}</p>
+            {paragraphs(project.problem).map((para, i) => (
+              <p key={i} className="text-[15px] leading-relaxed text-muted mb-4 last:mb-0">{para}</p>
+            ))}
           </Reveal>
-          <Reveal delay={100}>
+          <Reveal>
             <h2 className="section-tag mb-3">MY ROLE</h2>
-            <p className="text-[15px] leading-relaxed text-muted">{project.role}</p>
+            {paragraphs(project.role).map((para, i) => (
+              <p key={i} className="text-[15px] leading-relaxed text-muted mb-4 last:mb-0">{para}</p>
+            ))}
           </Reveal>
-          <Reveal delay={200}>
+          <Reveal>
             <h2 className="section-tag mb-3">THE OUTCOME</h2>
-            <p className="text-[15px] leading-relaxed text-muted">{project.outcome}</p>
+            {paragraphs(project.outcome).map((para, i) => (
+              <p key={i} className="text-[15px] leading-relaxed text-muted mb-4 last:mb-0">{para}</p>
+            ))}
           </Reveal>
         </div>
       </article>

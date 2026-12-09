@@ -1,9 +1,9 @@
 import Reveal from "./Reveal";
 import ProjectCard from "./ProjectCard";
-import { getProjects } from "@/data/projects";
+import { getProjects } from "@/lib/projects";
 
-export default function Projects() {
-  const projects = getProjects();
+export default async function Projects() {
+  const projects = await getProjects();
 
   return (
     <section id="work" className="relative z-5 px-6 md:px-16 py-24">
