@@ -5,36 +5,32 @@ type Category = { title: string; skills: string[] };
 const categories: Category[] = [
   {
     title: "LANGUAGES",
-    skills: [
-      "TypeScript",
-      "JavaScript",
-      "PHP",
-      "SQL / NoSQL",
-      "HTML5",
-      "CSS3",
-      "XML",
-      "JSON",
-    ],
+    skills: ["TypeScript", "JavaScript", "PHP", "SQL", "HTML & CSS"],
   },
   {
     title: "FRAMEWORKS",
     skills: [
       "React",
+      "Next.js",
       "React Native",
       "Expo",
-      "Next.js",
+      "NativeWind",
       "Node.js",
       "Express.js",
       "Laravel",
       "Vue.js",
+      "Payload CMS",
       "Prisma ORM",
+      "Redux",
+      "Zustand",
       "Tailwind CSS",
-      "WordPress",
+      "Framer Motion",
+      "WordPress & plugin development",
     ],
   },
   {
     title: "DATABASES",
-    skills: ["MySQL", "PostgreSQL", "MongoDB", "Firebase"],
+    skills: ["PostgreSQL", "MySQL", "MongoDB", "Redis", "Supabase", "Firebase"],
   },
   {
     title: "CLOUD & DEVOPS",
@@ -58,7 +54,7 @@ const categories: Category[] = [
     ],
   },
   {
-    title: "INTEGRATIONS & APIS",
+    title: "INTEGRATIONS & AUTOMATION",
     skills: [
       "Stripe",
       "Twilio",
@@ -67,9 +63,11 @@ const categories: Category[] = [
       "AWS SDK",
       "Axios",
       "SVIX",
-      "Puppeteer",
       "WebSocket / Socket.IO",
       "WebRTC",
+      "Red5Pro",
+      "Playwright",
+      "Puppeteer",
     ],
   },
 ];
